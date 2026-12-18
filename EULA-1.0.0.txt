@@ -1,0 +1,19 @@
+CoverageDelta 1.0.0 — Free Edition End User License Agreement
+
+1. Parties and acceptance
+This agreement is between you and the individual or entity identified as the publisher of CoverageDelta under the BranchHeron vendor profile on JetBrains Marketplace (“Publisher”). Publisher is the licensor. JetBrains is not a party to this agreement. If you accept for an organization, you represent that you have authority to bind it. If you do not agree, do not install or use the plugin.
+
+2. Permission
+Publisher grants you a worldwide, nonexclusive, nontransferable, royalty-free license to install and use this version on compatible IDE installations for personal, educational and internal business purposes, including developing commercial software. Your organization may make internal copies for its authorized users subject to these terms. You may keep reasonable backup copies. No subscription or activation is required.
+
+3. Ownership and limits
+Publisher and its licensors retain all rights in the plugin except those granted here. You retain your rights in your code, reports and results. Unless applicable law permits otherwise, you may not resell, sublicense, publicly redistribute, modify, reverse engineer or decompile the plugin, or remove ownership notices. Separately licensed software remains subject to its own terms. Use the plugin only with data you are authorized to access and in compliance with applicable laws, including export controls.
+
+4. Operation and support
+CoverageDelta reads selected reports and local Git history. It can place summaries on the system clipboard at your request. You are responsible for checking report provenance, reviewing findings and protecting material you share. Comparisons may be incomplete or inaccurate. Publisher provides support through https://github.com/tb91117/coveragedelta-docs/issues on a best-effort basis. No particular updates, compatibility period or response time are promised. Publisher is responsible for the plugin, support and claims about it, including intellectual property claims. JetBrains has no support or warranty obligations under this agreement.
+
+5. Warranty and liability
+To the extent permitted by applicable law, the plugin is supplied as is and as available, without warranties, including merchantability, fitness for a particular purpose or noninfringement. To the extent permitted by law, neither Publisher nor JetBrains will be liable for indirect, incidental, special or consequential damages, lost profits or loss of data arising from use or inability to use the plugin. Nothing here limits mandatory consumer rights or liability that cannot lawfully be limited or excluded.
+
+6. Duration and termination
+This license continues until you terminate it by uninstalling and deleting your copies or Publisher terminates it for a material breach that remains uncured 30 days after notice. On termination, stop using and delete your copies. Ownership and limitations of liability survive. If a provision is unenforceable, the remaining terms continue to apply. New versions may be offered under separate terms.

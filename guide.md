@@ -1,30 +1,36 @@
-# Comparing two Java test runs
+# Compare two Java coverage reports
 
-These instructions describe the private desktop preview. The example uses synthetic Java code.
+## Try the built-in example
 
-## Prepare the evidence
+In a trusted project, choose **Tools → Compare Coverage Reports → Try example**. No reports are needed. Select the row under **Lost coverage** to inspect the same statement at lines 4 and 10. Switch to **Partial changes** to see the condition that went from two covered branches to one.
 
-1. Choose one Java module and a consistent test suite. Record the full commit ID for each run. For a clean checkout, `git rev-parse HEAD` prints the checked-out commit. Use the recorded build ID for an older report.
-2. Find the two JaCoCo XML files. Copy the baseline somewhere safe before a new build overwrites it.
-3. Use a trusted local Git repository containing both commits. The commits may be the same when comparing different runs against unchanged source.
+## Prepare two reports
 
-| Build | Common report location |
+1. Use one Java module and the same test suite for both runs. Generate an ungrouped JaCoCo XML report with line information for each run. Save separate copies so your second build cannot overwrite the first.
+2. Record the full Git commit for each clean build. Run `git rev-parse HEAD` in the corresponding checkout or use the commit recorded by your build system. A report alone cannot prove which revision or suite it came from.
+3. Make sure both commits exist in one trusted local Git checkout. Git must be available on the IDE process PATH.
+
+| Build | Common XML path |
 | --- | --- |
 | Maven | `target/site/jacoco/jacoco.xml` |
 | Gradle | `build/reports/jacoco/test/jacocoTestReport.xml` |
 
-Build settings can change these paths. Use ungrouped XML with Java line information. A report alone cannot establish the revision or suite.
+Paths depend on your configuration. For Maven, enable the JaCoCo agent and report goal. For Gradle, enable XML output in `jacocoTestReport` and run the report task after tests.
 
-## Compare
+## Run the comparison
 
-1. Choose **Try example** to see the fallback move from line 4 to line 10.
-2. Open **Inputs**, choose the repository and select the two reports.
-3. For each side, enter its full commit ID, Java source root relative to the repository (often `src/main/java`), module and suite. Confirm only if the pairing is accurate.
-4. Choose **Compare snapshots**. Read **Lost coverage** alongside **Excluded** and check how many lines could be matched.
-5. Review the old and current coordinates, source excerpts and instruction counts. Overall coverage can increase while a particular line loses execution.
+1. Choose **Tools → Compare Coverage Reports**. Click **Inputs** if the form is hidden.
+2. Select the checkout with **Repository…**. Use **XML…** on each side to select the baseline and current reports.
+3. Enter each full commit ID and the source root relative to the repository, such as `src/main/java` or `app/src/main/java`. Set matching module and suite labels.
+4. Check **Report matches this revision and suite** on each side only after verifying the pairing. Click **Compare reports**.
 
-## Repeat
+## Read the results
 
-Use **Save baseline** to store a named record locally. Reopen it in the same repository through **Saved baselines** and choose **Use baseline**. For unchanged inputs choose **Recompare**. After a new build, verify the selections again.
+- **Lost coverage** and **Gained** show changes in whether a matched line ran.
+- **New or edited misses** separates uncovered new or changed code from matched losses.
+- **Partial changes** highlights changes such as fewer covered branches on a line that still ran.
+- **Excluded** explains where the evidence was insufficient for a comparison.
 
-[Limits, privacy and troubleshooting](support.md) · [Overview](README.md)
+Select a finding to inspect both revisions. **Open current** navigates when the current editor source matches the revision. **Copy summary** lets you preview the aggregate results before copying. Keep both reports available for rechecking.
+
+[Help and troubleshooting](support.md) · [Privacy](privacy.md)

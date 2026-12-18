@@ -1,28 +1,17 @@
-# CoverageDelta by BranchHeron
+# CoverageDelta for IntelliJ IDEA
 
-Find Java lines that your tests stopped executing between two runs. CoverageDelta compares local JaCoCo XML reports against their matching Git revisions and shows where the same code moved.
+Find Java lines your tests stopped covering between Git revisions. CoverageDelta compares two existing JaCoCo XML reports locally. It follows matching lines when code moves and separates uncertain matches from confirmed losses.
 
-**Private preview.** This public repository hosts documentation and feedback. There is no public download or verified IntelliJ release yet.
+## Try the example
 
-## What a loss looks like
+With CoverageDelta installed, open a trusted project and choose **Tools → Compare Coverage Reports → Try example**. In **Lost coverage**, select `demo/Ledger.java`. The statement `return 5;` moved from line 4 to line 10. Both instructions ran in the baseline. Neither ran in the current report.
 
-A test used to exercise the fallback in `Ledger.java`. Six lines were inserted above it before the next run.
+Switch to **Partial changes**. The condition still ran, but its branch coverage fell from two branches to one.
 
-| Run | Line | Statement | Instructions executed |
-| --- | ---: | --- | ---: |
-| Baseline | 4 | `return 5;` | 2 of 2 |
-| Current | 10 | `return 5;` | 0 of 2 |
+## Use your own reports
 
-The fallback still exists but the second run missed it. If the file is missing from the second report, the result is unknown. Neither result tells you which test caused the change.
+[Follow the comparison guide](guide.md) for report paths, Git revisions and reading results. CoverageDelta 1.0.0 is free and targets IntelliJ IDEA 2026.2.6, build 262.13037.15. It does not run your tests.
 
-## Get started
+[Help and troubleshooting](support.md) · [Report a problem or suggest a change](https://github.com/tb91117/coveragedelta-docs/issues/new/choose) · [Privacy](privacy.md) · [License](EULA-1.0.0.txt)
 
-- [Prepare reports and compare two revisions](guide.md)
-- [Troubleshoot exclusions and local storage](support.md)
-- [Ask a question or report a problem](https://github.com/tb91117/coveragedelta-docs/issues/new/choose)
-
-## Help shape the preview
-
-When did you last investigate a coverage drop? Tell us how you compared runs, whether you had both reports and which step took the longest. Short descriptions of real workflows are useful even without installing anything.
-
-Issues are public. Use invented examples. Keep source files, coverage reports, internal names, credentials, local paths and personal details out of issues.
+Published by BranchHeron. This repository contains documentation and public support for the plugin.
